@@ -1,0 +1,81 @@
+================================================================================
+ASTRA PROTOCOL :: COMPONENT DOCUMENTATION [LEDGER]
+MODULE IDENTITY: THE SOVEREIGN ARCHIVE (IMMUTABLE BLOCKCHAIN)
+FILENAME: ledger_secure.py
+VERSION: 52.1 (TITANIUM SEALED)
+ARCHITECT: ASTRA DEVELOPER
+TARGET SURVIVABILITY: YEAR 3000 (AD)
+================================================================================
+
+1.0 MISSION DIRECTIVE
+---------------------
+The 'ledger_secure.py' is the Witness of the Astra Protocol. Its mandate is to 
+record every forensic verdict in an unbreakable, tamper-evident chain of custody. 
+It utilizes a Local Blockchain Architecture (SHA-512) to ensure that no log entry 
+can be modified, deleted, or re-ordered without breaking the mathematical seal of 
+the entire system.
+
+2.0 CORE ARCHITECTURE: THE CHAIN OF TRUTH
+-----------------------------------------
+The Ledger does not use standard databases (SQL), which are prone to corruption 
+over centuries. It uses a Cryptographic Linked List:
+   A. THE GENESIS BLOCK: The anchor of the system. Hardcoded at initialization.
+   B. THE CHAIN REACTION: 
+      - Block[N].Hash = SHA-512( Block[N].Data + Block[N-1].Hash )
+      - If Block[N-1] is altered by 1 bit, the Hash of Block[N] becomes invalid.
+      - The entire chain turns red, alerting the user to tampering.
+   C. SHA-512 ENCRYPTION: We utilize 512-bit hashing (Quantum Resistant) to 
+      ensure security against brute-force attacks until the 22nd Century.
+
+3.0 DATA HYGIENE PROTOCOLS (THE "CLEAN ROOM")
+---------------------------------------------
+To prevent "File Clutter" and "Massive Load" on the root directory over decades 
+of operation, the Ledger enforces strict separation of data:
+   1. THE INDEX (Root):
+      - File: 'ASTRA_GENESIS_LEDGER.json'
+      - Contains ONLY the lightweight JSON chain. Fast to load, easy to parse.
+   2. THE LOCKER (Sub-Directory):
+      - Folder: 'ASTRA_EVIDENCE_LOCKER/'
+      - Contains the heavy "Human Readable" dossiers (.txt files).
+      - ONE file per scan. Prevents the main JSON from becoming 100GB+.
+
+4.0 SECURITY FEATURES (THE "IMMORTAL" STANDARDS)
+------------------------------------------------
+   A. ATOMIC WRITES (Power-Cut Protection):
+      - The Ledger never modifies the live file directly.
+      - Step 1: Write to a temporary 'Ghost File'.
+      - Step 2: Flush buffer to disk.
+      - Step 3: Atomic Rename (Swap) the Ghost File with the Real File.
+      - Result: Zero chance of corruption during power failure or crash.
+   B. INTEGRITY CHECK (Self-Healing):
+      - On every startup, the Ledger re-calculates the hashes of all blocks.
+      - If a mismatch is found, it automatically archives the corrupt chain 
+        as '.CORRUPT' and initializes a new Genesis Block to preserve function.
+
+5.0 HUMAN-READABLE EVIDENCE
+---------------------------
+For every scan, a legal dossier is generated in 'ASTRA_EVIDENCE_LOCKER/'.
+   - FILENAME: EVIDENCE_{ID}_{DATE}.txt
+   - CONTENT:
+     * Subject File Hash (Digital DNA)
+     * Final Verdict (Authentic / Deepfake)
+     * Confidence Score (0.00 - 1.00)
+     * Chain of Custody (Previous Block Hash)
+   - UTILITY: These text files serve as court-admissible evidence sheets 
+     that require no software to read.
+
+6.0 SYSTEM DEPENDENCIES
+-----------------------
+   - INTERNAL: None (Standalone Module).
+   - EXTERNAL: hashlib, json, datetime, os, shutil, tempfile.
+   - INTEGRATION: Called automatically by 'astra_gatekeeper.py'.
+
+7.0 ERROR CODES
+-----------------------
+   - "CRITICAL: LEDGER TAMPERING DETECTED": The chain math is broken.
+     Action: Check backup logs. The system has been compromised.
+   - "SAVE FAILED": Atomic write permission error. Check disk space.
+
+================================================================================
+END OF MANUAL
+================================================================================

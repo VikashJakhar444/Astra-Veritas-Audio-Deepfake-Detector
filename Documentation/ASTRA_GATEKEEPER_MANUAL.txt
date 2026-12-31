@@ -1,0 +1,81 @@
+================================================================================
+ASTRA PROTOCOL :: COMPONENT DOCUMENTATION [GATEKEEPER]
+MODULE IDENTITY: THE HYDRA GATEKEEPER (COMMAND NEXUS)
+FILENAME: astra_gatekeeper.py
+VERSION: 52.1 (TITANIUM SEALED)
+ARCHITECT: ASTRA DEVELOPER
+TARGET SURVIVABILITY: YEAR 3000 (AD)
+================================================================================
+
+1.0 MISSION DIRECTIVE
+---------------------
+The 'astra_gatekeeper.py' is the Sovereign Controller of the Astra Protocol. 
+Its mandate is to orchestrate the analysis of audio data using a "Zero-Trust" 
+multi-agent architecture. It does not perform analysis itself; it manages the 
+Agents (Physics, Neural, and Future Tech) who do.
+
+2.0 CORE ARCHITECTURE: THE HYDRA NEXUS
+--------------------------------------
+The Gatekeeper operates on the "Hydra Principle": Multiple heads, one body.
+   A. PARALLEL EXECUTION: It fires all detection engines simultaneously using 
+      'concurrent.futures'. Latency is determined by the slowest engine.
+   B. DYNAMIC TRUST (BAYESIAN): It does not trust all engines equally.
+      - High SNR (Clean): Trust = 50% Physics / 50% Neural.
+      - Low SNR (Noisy): Trust = 80% Physics / 20% Neural.
+   C. FAULT ISOLATION: Each engine runs in a virtual sandbox. If one crashes, 
+      the Gatekeeper cuts the line and proceeds with the survivors.
+
+3.0 SECURITY PROTOCOLS (THE "BEAST MODE" DEFENSE)
+-------------------------------------------------
+To survive for centuries, the Gatekeeper enforces strict hygiene:
+   1. THE AIRLOCK (Sanitization):
+      - Scans the "Head, Gut, and Tail" of the raw signal before processing.
+      - Rejects Digital Black (Silence) and Clipping (Distortion) instantly.
+   2. THE WATCHDOG (DoS Protection):
+      - Enforces a 5.0-second hard limit on all sub-processes.
+      - If a Judge hangs (infinite loop), it is terminated.
+   3. THE JANITOR (Memory Hygiene):
+      - Explicitly invokes 'gc.collect()' before and after every scan.
+      - Prevents RAM creep (Memory Leaks) over decades of continuous uptime.
+   4. THE LAWYER (Output Validation):
+      - Sanitizes the return data of every plugin.
+      - If a future plugin returns invalid JSON, the result is discarded 
+        to prevent system-wide crashes.
+
+4.0 FUTURE EXPANSION PROTOCOLS (YEAR 2050+)
+-------------------------------------------
+The Gatekeeper is designed to accept new technologies (Quantum/Holographic) 
+without code modification, provided they adhere to the "Astra Interface Protocol."
+
+   [HOW TO ADD A NEW JUDGE IN 2050]
+   1. Create a Python/Binary module (e.g., 'astra_quantum.py').
+   2. Ensure it accepts 'file_path' string as input.
+   3. Ensure it returns a Dictionary: {"score": 0.0-100.0, "details": "str"}.
+   4. Register it in the 'ThreadPoolExecutor' block within 'scan_target'.
+   
+   [WARNING]: The Gatekeeper will automatically sanitize your output. 
+   Do not return XML, Raw Text, or Binary Blobs. STRICT JSON ONLY.
+
+5.0 SYSTEM DEPENDENCIES
+-----------------------
+   - INTERNAL: astra_loader.py (The Source), veritas_v50.py (The Truth).
+   - EXTERNAL: numpy, json, concurrent.futures, gc.
+   - LEDGER: ledger_secure.py (The Memory).
+
+6.0 ERROR CODES & VERDICTS
+--------------------------
+   - VERDICT: "AUTHENTIC HUMAN" (< 0.40 Score)
+   - VERDICT: "SUSPICIOUS" (0.40 - 0.65 Score)
+   - VERDICT: "DEEPFAKE DETECTED" (> 0.65 Score)
+   - SPECIAL VERDICT: "BIOLOGICAL IMPOSSIBILITY" (Overrides all scores).
+     Triggered when Physics Engine detects 0% Oxygen or Impossible VTL.
+
+7.0 MAINTENANCE SCHEDULE
+------------------------
+   - EVERY 10 YEARS: Verify SHA-512 Hashes of all core files.
+   - EVERY 50 YEARS: Migrate 'ledger_secure.json' to current storage medium.
+   - YEAR 3000: Retrieve 'Archive Blob' from AstraContainer for Quantum Analysis.
+
+================================================================================
+END OF MANUAL
+================================================================================

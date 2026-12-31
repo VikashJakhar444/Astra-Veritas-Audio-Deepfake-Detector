@@ -1,0 +1,107 @@
+================================================================================
+ASTRA VERITAS // SYSTEM ARCHITECTURE DOCUMENTATION [CLASSIFIED]
+VERSION: 51.0 (HYDRA UPGRADE)
+AUTHOR: ASTRA DEVELOPER
+STATUS: OPERATIONAL (MILITARY GRADE)
+================================================================================
+
+1. MISSION OBJECTIVE
+--------------------
+To detect deepfake audio (AI-generated speech) and neutralize adversarial attacks
+using a Zero-Trust Hybrid Architecture:
+   A. PHYSICS: Analyzing raw signal entropy, oxygen constraints, and muscle inertia.
+   B. NEURAL: Using a ResNet18 AI (Judge 17) to spot artifacts invisible to the human eye.
+   C. SECURITY: Logging all actions to an immutable local blockchain ledger.
+   D. DEFENSE: Active sanitization of input streams to kill "Blindness Viruses."
+
+2. FILE MANIFEST & FUNCTIONALITY
+--------------------------------
+[CORE ENGINE]
+   >> veritas_v50.py
+      - THE BRAIN. The central physics engine.
+      - Measures "Biological Reality" (Breath, Vocal Tract Length, Jitter).
+      - Contains the logic for "Is this human?" vs "Is this math?".
+      - CRITICAL: Do not edit manually. Let 'astra_cortex.py' tune it.
+
+   >> astra_neural.py
+      - THE EYES. The Deep Learning Sentinel.
+      - Loads 'astra_weights.pth' to visually inspect audio spectrograms.
+      - Detects: Vocoder artifacts, metallic buzzing, pixel-perfect silence.
+
+[SECURITY & DEFENSE]
+   >> astra_gatekeeper.py (UPGRADED: HYDRA PROTOCOL)
+      - THE AIRLOCK. The Zero-Trust Stream Sanitizer.
+      - PERFORMANCE: <5s Latency (Real-Time Capable).
+      - ACTION: "Washes" every file before the AI touches it.
+      - DEFENSES:
+        * HYDRA SCAN: Grabs 3 bites (Head, Gut, Tail) to catch hidden payloads.
+        * DITHERING: Adds random noise to kill "Medusa" (Adversarial) attacks.
+        * RESAMPLING: Forces 16kHz to kill "Time Traveler" (Sample Rate) attacks.
+        * DOS SHIELD: Rejects "Compression Bombs" >100MB instantly.
+
+   >> ledger_secure.py
+      - THE VAULT. A local blockchain.
+      - Creates a "Chain of Custody" for every file analyzed.
+      - Prevents tampering: If you change a log entry, the chain breaks.
+
+[TRAINING & EVOLUTION]
+   >> astra_cortex.py
+      - THE EVOLUTION. Genetic Algorithm.
+      - Scans 'TRAINING_REAL' and 'TRAINING_FAKE'.
+      - Automatically tweaks 'veritas_v50.py' thresholds to improve accuracy.
+      - Run this when accuracy drops.
+
+   >> astra_red_team.py
+      - THE ATTACKER. Adversarial Generator.
+      - Takes files from 'TRAINING_FAKE', glitches/warps them, and attacks Veritas.
+      - If it bypasses the system, it saves the file as a "Super Fake" for training.
+
+[INTERFACE]
+   >> astra_horizon.py
+      - THE FACE. The Dashboard (Streamlit).
+      - Provides the Visual User Interface (Drag & Drop, Graphs, Reports).
+      - Generates the HTML "Dossier" for evidence.
+
+[ACCELERATION]
+   >> astra_accelerator.cpp
+      - THE SPEED. C++ DSP Library.
+      - Handles heavy math (FFT) faster than Python.
+      - Optional: The system falls back to Python if this is missing.
+
+3. WORKFLOW PROTOCOLS
+---------------------
+
+[PROTOCOL A: LIVE ANALYSIS (ZERO-TRUST)]
+   1. User drops file/stream into 'astra_horizon.py'.
+   2. 'astra_gatekeeper.py' engages HYDRA PROTOCOL:
+      -> Checks File Size (DoS Defense).
+      -> BITES the Head (Start), Gut (Middle), and Tail (End).
+      -> Stitches bits into a 5-second sample.
+      -> DITHERS (Adds noise) to destroy invisible AI viruses.
+      -> RESAMPLES to 16kHz to standardize time.
+   3. 'veritas_v50.py' runs Physics Analysis on the clean sample.
+   4. 'astra_neural.py' runs AI Analysis on the clean sample.
+   5. Scores are combined into a Final Verdict.
+   6. 'ledger_secure.py' seals the result in the Blockchain.
+
+[PROTOCOL B: SELF-IMPROVEMENT (THE LOOP)]
+   1. Run 'astra_red_team.py'.
+      -> It creates "Mutated Fakes" in 'TRAINING_FAKE'.
+   2. Run 'astra_cortex.py'.
+      -> It reads the new fakes.
+      -> It calculates the optimal math settings for 'veritas_v50.py'.
+      -> It patches the code automatically.
+   3. System is now immune to those attacks.
+
+4. FOLDER STRUCTURE
+-------------------
+   /ROOT
+    |-- astra_weights.pth   (The AI Brain - REQUIRED)
+    |-- TRAINING_REAL       (Place confirmed Human Audio here)
+    |-- TRAINING_FAKE       (Place confirmed AI Audio here)
+    |-- RED_TEAM_ATTACKS    (Output folder for generated attacks)
+    |-- ASTRA_GENESIS_LEDGER.json (The Audit Log)
+
+================================================================================
+END OF MANIFEST
+================================================================================

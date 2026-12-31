@@ -1,0 +1,38 @@
+[package]
+name = "astra_core"
+version = "100.0.0"       # The Omega Version
+edition = "2021"          # Stability Base for 2026
+
+[profile.release]
+opt-level = 3             # Maximum Speed Optimization
+lto = true                # Link Time Optimization (Monolithic Binary)
+codegen-units = 1         # Slower build, faster execution
+panic = "abort"           # Zero-overhead crash handling (Dead-Hand Switch)
+
+[dependencies]
+# --- THE NERVOUS SYSTEM (I/O & Bridge) ---
+serde = { version = "1.0", features = ["derive"] }  # Serialization
+serde_json = "1.0"                                  # JSON Stream to Python
+anyhow = "1.0"                                      # Self-Healing Error Handling
+
+# --- THE MUSCLE (Parallel Computing) ---
+rayon = "1.8"             # The "Neural Lace" (Parallel Iterators)
+crossbeam = "0.8"         # Zero-Lock Concurrency
+
+# --- THE SENSES (Audio Ingestion) ---
+# "Symphonia" is the future-proof decoder (WAV, FLAC, MP3, OGG)
+symphonia = { version = "0.5", features = ["all"] }
+
+# --- THE BRAIN (Math & Physics) ---
+# "Ndarray" provides Matrix operations (Linear Algebra)
+ndarray = "0.15" 
+# "RustFFT" is the fastest FFT implementation available
+rustfft = "6.1"
+# "Num-Complex" for Quantum Phase calculations
+num-complex = "0.4"
+# "Statrs" for Entropy and Probability Distributions
+statrs = "0.16"
+
+# --- THE QUANTUM CORE (Randomness) ---
+rand = "0.8"              # For Quantum Whitening Injection
+rand_distr = "0.4"        # Gaussian Distributions for Noise Modeling

@@ -1,0 +1,85 @@
+================================================================================
+ASTRA PROTOCOL :: COMPONENT DOCUMENTATION [LOADER]
+MODULE IDENTITY: UNIVERSAL LOADER (ETERNAL CLASS)
+FILENAME: astra_loader.py
+VERSION: 52.1 (FINAL)
+ARCHITECT: ASTRA DEVELOPER
+TARGET SURVIVABILITY: YEAR 3000 (AD)
+================================================================================
+
+1.0 COMPONENT OVERVIEW
+----------------------
+The 'astra_loader.py' is the designated "Point of Entry" for all forensic data 
+entering the Astra System. It acts as an Immortal Adapter, capable of ingesting 
+any digital audio signal (current or future legacy formats) and encapsulating 
+it into a secure, standardized object.
+
+2.0 CORE ARCHITECTURE: DUAL-STATE STORAGE
+-----------------------------------------
+To ensure utility for both 21st-century AI (Neural Nets) and 30th-century AI 
+(Quantum/Bio-Computing), the Loader preserves data in two simultaneous states:
+
+   [STATE A] THE TACTICAL SIGNAL (Hot Storage)
+   - Format: 16,000 Hz / Mono / 32-bit Float (PCM).
+   - Purpose: Immediate consumption by ResNet, Mamba, and Physics Engines.
+   - Optimization: Normalized for mathematical speed and AI compatibility.
+
+   [STATE B] THE ARCHIVE ARTIFACT (Cold Storage)
+   - Format: Raw Binary Blob (Bit-Perfect Copy of Source).
+   - Purpose: Long-term forensic preservation.
+   - Integrity: 100% Lossless. Preserves high-frequency harmonics, stereo 
+     phasing, and metadata that modern AI might discard but future AI will need.
+
+3.0 SURVIVABILITY PROTOCOLS (THE "TRIPLE FALLBACK")
+---------------------------------------------------
+The Loader is built to survive the obsolescence of specific libraries. It uses a 
+hierarchical ingestion strategy:
+
+   STRATEGY 1: FFMPEG (The Heavy Artillery)
+   - Primary method. Uses system-level binary processing.
+   - Capable of decoding virtually any media codec (MP4, MKV, FLAC, OGG).
+   - Hardened with '-nostdin' to prevent pipe locking during batch processing.
+
+   STRATEGY 2: LIBROSA (The Python Standard)
+   - Secondary fallback. Used if FFmpeg is missing from the host OS.
+   - Relies on Python-native audio decoding.
+
+   STRATEGY 3: SCIPY (The Mathematical Core)
+   - Tertiary fallback. Relies only on raw mathematics and NumPy.
+   - Capable of reading standard WAV headers even if all other codecs fail.
+
+4.0 SECURITY & INTEGRITY FEATURES
+---------------------------------
+   A. IMMUTABILITY: The output container's data arrays are flagged as 
+      'writeable=False'. Once loaded, the evidence cannot be altered in RAM.
+   B. FINGERPRINTING: Every file is hashed using SHA-256 (256-bit encryption) 
+      upon entry. This hash travels with the data forever.
+   C. UNIVERSAL TIME: Timestamps are generated in ISO-8601 (UTC 'Z') format 
+      to ensure chronological accuracy across all time zones and eras.
+   D. MEMORY SAFETY: Uses 1MB buffer chunks for hashing to prevent RAM 
+      overflow attacks (DoS) from massive files.
+
+5.0 TECHNICAL SPECIFICATIONS
+----------------------------
+   - INPUT: Any digital file path (String).
+   - OUTPUT: AstraContainer Object.
+   - TACTICAL SAMPLE RATE: 16,000 Hz (Fixed).
+   - TACTICAL BIT DEPTH: 32-bit Floating Point (-1.0 to 1.0).
+   - MINIMUM DURATION: 0.1 Seconds.
+   - DEPENDENCIES: numpy (Critical), ffmpeg (Recommended).
+
+6.0 USAGE EXAMPLE (PYTHON)
+--------------------------
+   from astra_loader import universal_loader
+
+   # Ingest a file (Auto-detects format)
+   container = universal_loader.load_target("evidence_file.wav")
+
+   if container:
+       print(f"Loaded: {container.fingerprint}")
+       print(f"Tactical Data: {container.signal.shape}")
+       print(f"Archive Size: {len(container.archive_artifact)} bytes")
+
+================================================================================
+END OF MANUAL
+================================================================================
