@@ -3,10 +3,11 @@
 An experimental Python & C++ acoustic forensics prototype built to explore audio deepfake detection.
 
 ## Contents
-- stra_core/ — core forensic analysis modules
-- stra_accelerator.cpp — C++ acceleration component
-- stra_cortex.py, stra_gatekeeper.py, stra_horizon.py, stra_loader.py, stra_neural.py, eritas_v50.py — pipeline & prototype scripts
-- Documentation/ & stra_manual.txt — architecture and usage notes
-- equirements.txt — Python dependencies
+- `astra_core/` — core forensic analysis modules
+- `astra_accelerator.cpp` — C++ acceleration component
+- `astra_cortex.py`, `astra_gatekeeper.py`, `astra_horizon.py`, `astra_loader.py`, `astra_neural.py`, `veritas_v50.py` — pipeline & prototype scripts
+- `astra_weights.pth` — pretrained model weights (ready for inference without retraining)
+- `Documentation/` & `astra_manual.txt` — architecture and usage notes
+- `requirements.txt` — Python dependencies
 
-> Note: Trained model weights (stra_weights.pth), runtime logs, and local training/evidence directories are intentionally excluded from this repository.
+> Note: Runtime logs and local training/evidence directories are intentionally excluded from this repository.
